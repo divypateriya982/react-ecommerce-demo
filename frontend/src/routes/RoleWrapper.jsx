@@ -5,7 +5,7 @@ const RoleWrapper = ({ role, children }) => {
     const user = useSelector((state) => state.userReducer.user);
 
     if (!user) {
-        return <Navigate to={'/login'} replace />
+        return <Navigate to={'/'} replace />
     }
 
     const hasRequiredRole = role === 'admin' ? (

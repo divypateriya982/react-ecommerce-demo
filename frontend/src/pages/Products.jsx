@@ -1,11 +1,11 @@
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import ProductTemplate from "../components/ProductTemplate";
 import PaginationTemplate from "../components/PaginationTemplate";
-import { memo } from "react";
 
 const Products = () => {
     const productsData = useSelector((state) => state.productReducer.products.productsData);
-    const totalPages = useSelector((state) => state.productReducer.products.totalPages);
+    const loading = useSelector((state) => state.productReducer.loading);
+    const error = useSelector((state) => state.productReducer.error);
 
     const renderProducts = productsData.map((product) => {
         return <ProductTemplate key={product.id} product={product} />;
@@ -14,7 +14,19 @@ const Products = () => {
     console.log("Products rendering...");
     return (
         <main className="min-h-screen bg-zinc-50/70 pt-22 sm:pt-24 pb-16 transition-colors">
-            {productsData.length > 0 ? (
+            {loading ? (
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[70vh] flex flex-col items-center justify-center text-center py-20">
+                    <h2 className="text-xl sm:text-2xl font-bold text-zinc-900 tracking-tight">
+                        Loading...
+                    </h2>
+                </div>
+            ) : error ? (
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[70vh] flex flex-col items-center justify-center text-center py-20">
+                    <p className="text-base font-medium text-rose-600">
+                        Failed to load products. Please refresh the page.
+                    </p>
+                </div>
+            ) : productsData.length > 0 ? (
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     {/* Header Section */}
                     <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-4 pb-8 border-b border-zinc-200/80 mb-8">

@@ -7,7 +7,9 @@ const productSlice = createSlice({
             productsData: [],
             totalPages: 0,
             currentPage: 1
-        }
+        },
+        loading: false,
+        error: false
     },
     reducers: {
         loadProduct: (state, action) => {
@@ -15,6 +17,14 @@ const productSlice = createSlice({
             state.products.productsData = productsData;
             state.products.currentPage = currentPage;
             state.products.totalPages = totalPages;
+            state.loading = false;
+            state.error = false;
+        },
+        setLoading: (state, action) => {
+            state.loading = action.payload;
+        },
+        setError: (state, action) => {
+            state.error = action.payload;
         },
         resetCurrentPage: (state) => {
             state.currentPage = 1
@@ -22,5 +32,5 @@ const productSlice = createSlice({
     }
 });
 
-export const { loadProduct, resetCurrentPage } = productSlice.actions
+export const { loadProduct, setLoading, setError, resetCurrentPage } = productSlice.actions
 export default productSlice.reducer
